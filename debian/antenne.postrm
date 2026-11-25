@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "purge" ]; then
+    rm -rf /etc/antenne /var/lib/antenne
+    rm -f /etc/systemd/system/multi-user.target.wants/antenne@*.service
+fi
+
+#DEBHELPER#
+
+exit 0

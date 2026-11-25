@@ -33,7 +33,7 @@ Conception : [docs/conception.md](docs/conception.md).
 - [x] Essai réel : appareil connecté, internet, QR code, exclusion, règles du pare-feu sans doublon
 - [ ] Essai réel de l'arrêt automatique (à faire quand aucun appareil ne dépend du partage)
 - [ ] Essai du bouton « Réglages des partages… » dans la vraie session GNOME
-- [ ] Release 0.1.0 : tag, release GitHub, dépôt APT commun
+- [x] Release 0.1.0 : tag, release GitHub, dépôt APT commun
 
 ## Plus tard
 

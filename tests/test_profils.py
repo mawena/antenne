@@ -3,8 +3,8 @@ import stat
 import tempfile
 import unittest
 
-from relais import profils
-from relais.profils import ErreurProfil, Partage
+from antenne import profils
+from antenne.profils import ErreurProfil, Partage
 
 
 class ProfilsTest(unittest.TestCase):

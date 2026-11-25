@@ -1,4 +1,4 @@
-"""Commande « relais » : partages, démarrage, état, appareils, QR code.
+"""Commande « antenne » : partages, démarrage, état, appareils, QR code.
 
 Les commandes qui modifient quelque chose ou lisent un mot de passe demandent root. Lancées par
 un utilisateur, elles se relancent d'elles-mêmes par pkexec (polkit laisse passer sans mot de
@@ -22,8 +22,8 @@ from .materiel import ErreurMateriel
 from .profils import ErreurProfil, Partage
 from .reseau import ErreurReseau
 
-EXE = "/usr/bin/relais"
-WANTS = os.environ.get("RELAIS_WANTS", "/etc/systemd/system/multi-user.target.wants")
+EXE = "/usr/bin/antenne"
+WANTS = os.environ.get("ANTENNE_WANTS", "/etc/systemd/system/multi-user.target.wants")
 NOMS_SECURITE = {"wpa2": "WPA2", "wpa2-wpa3": "WPA2/WPA3", "wpa3": "WPA3", "ouvert": "ouvert"}
 
 
@@ -47,7 +47,7 @@ def exiger_root() -> None:
 
 def unite(id_: str) -> str:
     profils._chemin(id_)  # valide l'identifiant avant de le passer à systemctl
-    return f"relais@{id_}.service"
+    return f"antenne@{id_}.service"
 
 
 def systemctl(*args: str) -> subprocess.CompletedProcess:
@@ -56,17 +56,17 @@ def systemctl(*args: str) -> subprocess.CompletedProcess:
 
 def ids_actifs() -> list[str]:
     sortie = systemctl("list-units", "--plain", "--no-legend", "--all",
-                       "--state=active,activating,reloading", "relais@*.service").stdout
+                       "--state=active,activating,reloading", "antenne@*.service").stdout
     ids = []
     for ligne in sortie.splitlines():
         nom = ligne.split()[0] if ligne.split() else ""
-        if nom.startswith("relais@") and nom.endswith(".service"):
-            ids.append(nom[len("relais@"):-len(".service")])
+        if nom.startswith("antenne@") and nom.endswith(".service"):
+            ids.append(nom[len("antenne@"):-len(".service")])
     return ids
 
 
 def au_demarrage(id_: str) -> bool:
-    return os.path.exists(os.path.join(WANTS, f"relais@{id_}.service"))
+    return os.path.exists(os.path.join(WANTS, f"antenne@{id_}.service"))
 
 
 def reglages_cle_valeur(textes: list[str]) -> dict:
@@ -77,7 +77,7 @@ def reglages_cle_valeur(textes: list[str]) -> dict:
         cle, valeur = texte.split("=", 1)
         if cle.strip().replace("-", "_") in ("mot_de_passe", "mdp"):
             raise ErreurCommande("le mot de passe ne passe pas sur la ligne de commande : "
-                                 "« relais mot-de-passe <partage> »")
+                                 "« antenne mot-de-passe <partage> »")
         valeurs[cle.strip()] = valeur
     return valeurs
 
@@ -107,7 +107,7 @@ def choisir_id(id_: str | None) -> str:
     if len(tous) == 1:
         return tous[0].id
     if not tous:
-        raise ErreurCommande("aucun partage : créez-en un avec « relais creer <nom> »")
+        raise ErreurCommande("aucun partage : créez-en un avec « antenne creer <nom> »")
     raise ErreurCommande("précisez le partage : " + ", ".join(p.id for p in tous))
 
 
@@ -131,7 +131,7 @@ def _demarrer_unite(id_: str, verbe: str = "start") -> None:
     resultat = systemctl(verbe, unite(id_))
     if resultat.returncode != 0:
         message = lanceur.lire_erreur() or (
-            f"le service n'a pas démarré (journalctl -u relais@{id_} pour le détail)")
+            f"le service n'a pas démarré (journalctl -u antenne@{id_} pour le détail)")
         systemctl("reset-failed", unite(id_))
         raise ErreurLancement(message)
 
@@ -153,7 +153,7 @@ def cmd_liste(a) -> int:
                           "dernier": profils.lire_dernier()}, ensure_ascii=False))
         return 0
     if not partages:
-        print("Aucun partage. Créez-en un : relais creer <nom>")
+        print("Aucun partage. Créez-en un : antenne creer <nom>")
     for p in partages:
         marques = (" — actif" if p.id in actifs else "") + (
             " — au démarrage" if au_demarrage(p.id) else "")
@@ -221,7 +221,7 @@ def cmd_modifier(a) -> int:
     try:
         profils.enregistrer(p)
     except ErreurProfil as e:
-        raise ErreurProfil(f"{e} (« relais mot-de-passe {p.id} » pour le définir)") from None
+        raise ErreurProfil(f"{e} (« antenne mot-de-passe {p.id} » pour le définir)") from None
     print(f"Partage « {p.nom} » modifié.")
     relancer_si_actif(p.id)
     return 0
@@ -429,7 +429,7 @@ def cmd_verifier(a) -> int:
     except ErreurMateriel as e:
         ok = False
         print(f"✗ carte : {e}")
-    conf = "/usr/lib/NetworkManager/conf.d/90-relais.conf"
+    conf = "/usr/lib/NetworkManager/conf.d/90-antenne.conf"
     print(f"{'✓' if os.path.exists(conf) else '✗'} NetworkManager ignore {reseau.INTERFACE}")
     print(f"{len(profils.lister())} partage(s) enregistré(s)")
     return 0 if ok else 1
@@ -437,7 +437,7 @@ def cmd_verifier(a) -> int:
 
 def cmd_lancer(a) -> int:
     if "PKEXEC_UID" in os.environ or os.geteuid() != 0:
-        raise ErreurCommande("« lancer » est réservé au service : « relais demarrer »")
+        raise ErreurCommande("« lancer » est réservé au service : « antenne demarrer »")
     return lanceur.Lanceur(a.partage).executer()
 
 
@@ -445,9 +445,9 @@ def cmd_lancer(a) -> int:
 
 def analyseur() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        prog="relais",
+        prog="antenne",
         description="Partage la connexion du PC par un point d'accès Wi-Fi, sans couper son Wi-Fi.")
-    ap.add_argument("--version", action="version", version=f"relais {VERSION}")
+    ap.add_argument("--version", action="version", version=f"antenne {VERSION}")
     sous = ap.add_subparsers(dest="commande", metavar="commande")
 
     def cmd(nom, fonction, aide, *, partage=None):
@@ -495,7 +495,7 @@ def analyseur() -> argparse.ArgumentParser:
     s = cmd("canaux", cmd_canaux, "canaux sur lesquels la carte peut émettre")
     s.add_argument("--json", action="store_true")
     cmd("verifier", cmd_verifier, "vérifie que tout est en place")
-    cmd("lancer", cmd_lancer, "réservé au service relais@<partage>", partage="requis")
+    cmd("lancer", cmd_lancer, "réservé au service antenne@<partage>", partage="requis")
     return ap
 
 
@@ -507,7 +507,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         return a.fonction(a)
     except ERREURS as e:
-        print(f"relais : {e}", file=sys.stderr)
+        print(f"antenne : {e}", file=sys.stderr)
         return 1
     except BrokenPipeError:
         return 1

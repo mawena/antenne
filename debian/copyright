@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: relais
-Upstream-Contact: https://github.com/mawena/relais/issues
-Source: https://github.com/mawena/relais
+Upstream-Name: antenne
+Upstream-Contact: https://github.com/mawena/antenne/issues
+Source: https://github.com/mawena/antenne
 
 Files: *
 Copyright: 2026 mawena

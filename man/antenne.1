@@ -1,25 +1,25 @@
-.TH RELAIS 1 "novembre 2026" "relais 0.1.0" "Commandes utilisateur"
+.TH ANTENNE 1 "novembre 2026" "antenne 0.1.0" "Commandes utilisateur"
 .SH NOM
-relais \- partager la connexion du PC par un point d'accès Wi\-Fi, sans couper son Wi\-Fi
+antenne \- partager la connexion du PC par un point d'accès Wi\-Fi, sans couper son Wi\-Fi
 .SH SYNOPSIS
-.B relais
+.B antenne
 .I commande
 .RI [ arguments ]
 .SH DESCRIPTION
-.B relais
+.B antenne
 crée et allume des
 .I partages
 : des points d'accès Wi\-Fi qui partagent la connexion internet du PC (Wi\-Fi, câble, partage
 d'un téléphone). Le PC reste connecté à son propre réseau Wi\-Fi : le point d'accès est émis par
 .BR hostapd (8)
 sur une interface virtuelle
-.RB ( relais0 )
+.RB ( antenne0 )
 de la même carte, les adresses sont distribuées par
 .BR dnsmasq (8)
 et le trafic sort par la connexion du PC (NAT).
 .PP
 Un seul partage est actif à la fois. Chaque partage tourne dans le service
-.BI relais@ partage .service
+.BI antenne@ partage .service
 qui nettoie tout (interface, règles du pare\-feu) à l'arrêt.
 .PP
 Les commandes qui modifient quelque chose ou montrent un mot de passe demandent root ; lancées
@@ -87,7 +87,7 @@ réseau masqué ; appareils isolés les uns des autres.
 .BR auto ", " 2.4 " ou " 5 ;
 canal précis ou
 .BR auto .
-En automatique, Relais prend le canal de la connexion Wi\-Fi du PC s'il a le droit d'y émettre,
+En automatique, Antenne prend le canal de la connexion Wi\-Fi du PC s'il a le droit d'y émettre,
 sinon le canal 1, 6 ou 11 le moins chargé.
 .TP
 .B max_appareils
@@ -105,21 +105,21 @@ Serveurs DNS donnés aux appareils, ou
 Minutes sans appareil avant l'arrêt automatique (0 : jamais).
 .SH FICHIERS
 .TP
-.I /etc/relais/partages/*.conf
+.I /etc/antenne/partages/*.conf
 Réglages des partages (sans secret).
 .TP
-.I /etc/relais/secrets/
+.I /etc/antenne/secrets/
 Mots de passe (root seulement).
 .TP
-.I /run/relais/etat.json
+.I /run/antenne/etat.json
 État du partage actif et appareils connectés.
 .SH EXEMPLES
 .nf
-relais creer "MawenaLand" canal=auto
-relais mot\-de\-passe mawenaland
-relais demarrer mawenaland
-relais qr
-relais arreter
+antenne creer "MawenaLand" canal=auto
+antenne mot\-de\-passe mawenaland
+antenne demarrer mawenaland
+antenne qr
+antenne arreter
 .fi
 .SH VOIR AUSSI
 .BR hostapd (8),
@@ -127,4 +127,4 @@ relais arreter
 .BR iw (8),
 .BR journalctl (1)
 .SH AUTEUR
-mawena \- https://github.com/mawena/relais
+mawena \- https://github.com/mawena/antenne

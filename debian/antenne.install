@@ -1,0 +1,6 @@
+bin/antenne usr/bin
+antenne/*.py usr/share/antenne/antenne
+data/systemd/antenne@.service usr/lib/systemd/system
+data/polkit/io.github.mawena.antenne.policy usr/share/polkit-1/actions
+data/networkmanager/90-antenne.conf usr/lib/NetworkManager/conf.d
+extension/antenne@mawena.github.io/* usr/share/gnome-shell/extensions/antenne@mawena.github.io

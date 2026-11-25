@@ -1,8 +1,8 @@
 import os
 import unittest
 
-from relais import materiel
-from relais.materiel import Carte, ErreurMateriel, Interface
+from antenne import materiel
+from antenne.materiel import Carte, ErreurMateriel, Interface
 
 DONNEES = os.path.join(os.path.dirname(__file__), "donnees")
 

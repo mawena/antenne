@@ -1,13 +1,13 @@
-Source: relais
+Source: antenne
 Section: net
 Priority: optional
 Maintainer: mawena <57989130+mawena@users.noreply.github.com>
 Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.6.2
-Homepage: https://github.com/mawena/relais
+Homepage: https://github.com/mawena/antenne
 Rules-Requires-Root: no
 
-Package: relais
+Package: antenne
 Architecture: all
 Depends: ${misc:Depends},
          mawena-depot,
@@ -17,15 +17,15 @@ Depends: ${misc:Depends},
          iw,
          iptables,
          network-manager,
-         pkexec | policykit-1,
+         pkexec,
          systemd
 Recommends: qrencode,
             gnome-shell (>= 46)
 Description: Wi-Fi hotspot that shares the connection without dropping the Wi-Fi
- Relais shares the PC's internet connection (Wi-Fi, Ethernet, phone
+ Antenne shares the PC's internet connection (Wi-Fi, Ethernet, phone
  tethering) through a Wi-Fi access point, while the PC stays connected to
  its own Wi-Fi network. NetworkManager cannot do this on cards such as the
- Intel AX2xx (it forces the card back into station mode); Relais runs
+ Intel AX2xx (it forces the card back into station mode); Antenne runs
  hostapd on a virtual interface instead, with dnsmasq for DHCP and NAT
  rules that are always cleaned up.
  .
@@ -34,4 +34,4 @@ Description: Wi-Fi hotspot that shares the connection without dropping the Wi-Fi
  range, DNS servers, start at boot, automatic stop when unused); one runs
  at a time. A GNOME Shell extension adds a quick settings toggle (choose
  the hotspot, password and QR code, connected devices) and a preferences
- window. The "relais" command does the same from a terminal.
+ window. The "antenne" command does the same from a terminal.

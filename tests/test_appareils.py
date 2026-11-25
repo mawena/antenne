@@ -1,12 +1,12 @@
 import unittest
 
-from relais import appareils
+from antenne import appareils
 
-STATIONS = """Station AA:bb:cc:dd:ee:01 (on relais0)
+STATIONS = """Station AA:bb:cc:dd:ee:01 (on antenne0)
 	inactive time:	120 ms
 	signal:  	-45 [-45, -47] dBm
 	connected time:	300 seconds
-Station aa:bb:cc:dd:ee:02 (on relais0)
+Station aa:bb:cc:dd:ee:02 (on antenne0)
 	connected time:	10 seconds
 """
 BAUX = """1795600000 aa:bb:cc:dd:ee:01 10.77.0.23 Pixel-8 01:aa:bb:cc:dd:ee:01

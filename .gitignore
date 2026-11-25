@@ -4,7 +4,7 @@ dist/
 *.buildinfo
 *.changes
 # Fichiers de construction Debian
-debian/relais/
+debian/antenne/
 debian/.debhelper/
 debian/debhelper-build-stamp
 debian/files

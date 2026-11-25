@@ -1,0 +1,30 @@
+.antenne-qr-boite {
+  spacing: 12px;
+  padding: 12px 24px;
+}
+
+.antenne-qr-titre {
+  font-weight: bold;
+  font-size: 1.3em;
+}
+
+.antenne-qr-image {
+  background-color: white;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.antenne-qr-mdp {
+  font-size: 1.1em;
+  font-feature-settings: "tnum";
+}
+
+.antenne-qr-aide,
+.antenne-appareil-detail {
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.antenne-exclure {
+  padding: 6px;
+}

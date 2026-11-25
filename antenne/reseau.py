@@ -1,6 +1,6 @@
 """Réseau du partage : interface virtuelle, plage DHCP, DNS, NAT et pare-feu.
 
-Les règles iptables portent le commentaire « relais » : le nettoyage retire toutes celles-là, même
+Les règles iptables portent le commentaire « antenne » : le nettoyage retire toutes celles-là, même
 après un plantage, sans toucher aux autres (Docker, Tailscale, ufw…).
 """
 
@@ -10,8 +10,8 @@ import ipaddress
 import json
 import subprocess
 
-INTERFACE = "relais0"
-COMMENTAIRE = "relais"
+INTERFACE = "antenne0"
+COMMENTAIRE = "antenne"
 DNS_PUBLIC = "1.1.1.1"
 RESEAUX_EXCLUS_DNS = [ipaddress.ip_network(n) for n in ("127.0.0.0/8", "169.254.0.0/16",
                                                          "100.64.0.0/10")]
@@ -127,7 +127,7 @@ def ajouter_regles(adresse: str) -> None:
 
 
 def regles_a_retirer(sortie_s: str, table: str) -> list[list[str]]:
-    """Ordres de suppression des règles « relais » à partir de ``iptables -S``."""
+    """Ordres de suppression des règles « antenne » à partir de ``iptables -S``."""
     retraits = []
     for ligne in sortie_s.splitlines():
         mots = ligne.split()

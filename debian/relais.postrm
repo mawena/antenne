@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+if [ "$1" = "purge" ]; then
+    rm -rf /etc/relais /var/lib/relais
+    rm -f /etc/systemd/system/multi-user.target.wants/relais@*.service
+fi
+
+#DEBHELPER#
+
+exit 0

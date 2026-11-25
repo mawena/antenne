@@ -1,11 +1,11 @@
 // Outils partagés par le bouton du panneau et la fenêtre de préférences : appels à la commande
-// « relais » (par pkexec quand il faut root ; polkit laisse passer la session active sans mot de
+// « antenne » (par pkexec quand il faut root ; polkit laisse passer la session active sans mot de
 // passe). Les secrets passent par l'entrée standard, jamais par les arguments.
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
-export const RELAIS = '/usr/bin/relais';
+export const ANTENNE = '/usr/bin/antenne';
 export const ICONE = 'network-wireless-hotspot-symbolic';
 
 Gio._promisify(Gio.Subprocess.prototype, 'communicate_utf8_async');
@@ -15,17 +15,17 @@ function _message(erreur, code) {
     const texte = (erreur || '').trim().split('\n').filter(l => l).pop() || '';
     if (code === 126 || code === 127)
         return 'autorisation refusée';
-    return texte.replace(/^relais : /, '') || `la commande a échoué (code ${code})`;
+    return texte.replace(/^antenne : /, '') || `la commande a échoué (code ${code})`;
 }
 
 /**
- * Lance « relais <args> » et rend sa sortie (texte, ou GLib.Bytes si `binaire`).
+ * Lance « antenne <args> » et rend sa sortie (texte, ou GLib.Bytes si `binaire`).
  *
  * @param {string[]} args arguments
  * @param {object} options root (pkexec), entree (texte sur l'entrée standard), binaire
  */
-export async function relais(args, {root = false, entree = null, binaire = false} = {}) {
-    const argv = root ? ['pkexec', RELAIS, ...args] : [RELAIS, ...args];
+export async function antenne(args, {root = false, entree = null, binaire = false} = {}) {
+    const argv = root ? ['pkexec', ANTENNE, ...args] : [ANTENNE, ...args];
     let drapeaux = Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE;
     if (entree !== null)
         drapeaux |= Gio.SubprocessFlags.STDIN_PIPE;
@@ -43,8 +43,8 @@ export async function relais(args, {root = false, entree = null, binaire = false
     return sortie ?? '';
 }
 
-export async function relaisJson(args, options = {}) {
-    return JSON.parse(await relais([...args, '--json'], options));
+export async function antenneJson(args, options = {}) {
+    return JSON.parse(await antenne([...args, '--json'], options));
 }
 
 const ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789';

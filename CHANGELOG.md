@@ -13,8 +13,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [Sem
   DHCP par dnsmasq ; NAT et pare-feu marqués et nettoyés à l'arrêt (et après un plantage).
 - Choix automatique du canal : celui de la connexion du PC s'il permet d'émettre, sinon le canal
   1, 6 ou 11 le moins chargé.
-- Commande `relais` (créer, modifier, démarrer, arrêter, état, appareils, exclure, QR code,
-  canaux, vérifier) et service `relais@<partage>`.
+- Commande `antenne` (créer, modifier, démarrer, arrêter, état, appareils, exclure, QR code,
+  canaux, vérifier) et service `antenne@<partage>`.
 - Extension GNOME : bouton « Partage » du panneau rapide (partage, mot de passe, QR code,
   appareils, exclusion) et fenêtre de réglages des partages.
 - polkit : la session active gère les partages sans mot de passe.

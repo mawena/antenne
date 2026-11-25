@@ -1,15 +1,15 @@
 import unittest
 
-from relais import hostapd
-from relais.materiel import Canal
-from relais.profils import ErreurProfil, Partage
+from antenne import hostapd
+from antenne.materiel import Canal
+from antenne.profils import ErreurProfil, Partage
 
 C6 = Canal(2437, 6, "2.4", True)
 C149 = Canal(5745, 149, "5", True)
 
 
 def conf(partage, mdp="motdepasse1", canal=C6):
-    return hostapd.configuration(partage, mdp, canal, "relais0", "/run/relais/hostapd")
+    return hostapd.configuration(partage, mdp, canal, "antenne0", "/run/antenne/hostapd")
 
 
 class HostapdTest(unittest.TestCase):

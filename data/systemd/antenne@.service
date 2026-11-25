@@ -1,6 +1,6 @@
 [Unit]
-Description=Relais : partage de connexion Wi-Fi « %i »
-Documentation=man:relais(1)
+Description=Antenne : partage de connexion Wi-Fi « %i »
+Documentation=man:antenne(1)
 After=network.target NetworkManager.service
 Wants=network.target
 StartLimitIntervalSec=120
@@ -9,7 +9,7 @@ StartLimitBurst=3
 [Service]
 Type=notify
 NotifyAccess=main
-ExecStart=/usr/bin/relais lancer %i
+ExecStart=/usr/bin/antenne lancer %i
 # 2 : démarrage impossible (réglage ou carte) ; relancer ne servirait à rien.
 Restart=on-failure
 RestartSec=5

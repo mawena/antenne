@@ -1,4 +1,4 @@
-// Relais : fenêtre de réglages des partages (liste, création, modification, suppression).
+// Antenne : fenêtre de réglages des partages (liste, création, modification, suppression).
 
 import Adw from 'gi://Adw';
 import GLib from 'gi://GLib';
@@ -6,7 +6,7 @@ import Gtk from 'gi://Gtk';
 
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-import {ICONE, SECURITES, genererMotDePasse, nomBande, relais, relaisJson, resume} from './commun.js';
+import {ICONE, SECURITES, genererMotDePasse, nomBande, antenne, antenneJson, resume} from './commun.js';
 
 const BANDES = [['auto', 'Automatique'], ['2.4', '2,4 GHz (portée, compatibilité)'],
     ['5', '5 GHz (débit)']];
@@ -23,7 +23,7 @@ function comboRow(titre, sousTitre, libelles, choisi) {
     return row;
 }
 
-export default class RelaisPreferences extends ExtensionPreferences {
+export default class AntennePreferences extends ExtensionPreferences {
     fillPreferencesWindow(fenetre) {
         fenetre.set_default_size(660, 760);
         fenetre.search_enabled = false;
@@ -64,7 +64,7 @@ export default class RelaisPreferences extends ExtensionPreferences {
 
     async _chargerCanaux() {
         try {
-            this._canaux = await relaisJson(['canaux']);
+            this._canaux = await antenneJson(['canaux']);
             const s = this._canaux.station;
             this._ligneConnexion.subtitle = s.ssid
                 ? `${s.interface}, connectée à « ${s.ssid} » (canal ${s.canal})`
@@ -84,7 +84,7 @@ export default class RelaisPreferences extends ExtensionPreferences {
     async _recharger() {
         let donnees;
         try {
-            donnees = await relaisJson(['liste', '--secrets'], {root: true});
+            donnees = await antenneJson(['liste', '--secrets'], {root: true});
         } catch (e) {
             this._toast(`Lecture des partages impossible : ${e.message}`);
             donnees = {partages: []};
@@ -142,7 +142,7 @@ export default class RelaisPreferences extends ExtensionPreferences {
 
         // Radio
         const radio = new Adw.PreferencesGroup({title: 'Radio',
-            description: 'En automatique, Relais prend le canal de la connexion Wi-Fi du PC s’il ' +
+            description: 'En automatique, Antenne prend le canal de la connexion Wi-Fi du PC s’il ' +
                 'a le droit d’y émettre, sinon le canal 1, 6 ou 11 le moins chargé.'});
         const bande = comboRow('Bande', null, BANDES.map(b => b[1]),
             BANDES.findIndex(b => b[0] === p.bande));
@@ -234,7 +234,7 @@ export default class RelaisPreferences extends ExtensionPreferences {
             enregistrer.label = existant?.actif ? 'Relance…' : 'Enregistrement…';
             try {
                 const args = existant ? ['enregistrer', existant.id] : ['enregistrer'];
-                await relais(args, {root: true, entree: JSON.stringify(donnees)});
+                await antenne(args, {root: true, entree: JSON.stringify(donnees)});
                 this._toast(existant?.actif ? 'Enregistré : partage relancé avec ces réglages.'
                     : `Partage « ${donnees.nom} » enregistré.`);
                 this._fenetre.pop_subpage();
@@ -262,7 +262,7 @@ export default class RelaisPreferences extends ExtensionPreferences {
             if (reponse !== 'supprimer')
                 return;
             try {
-                await relais(['supprimer', p.id], {root: true});
+                await antenne(['supprimer', p.id], {root: true});
                 this._toast(`Partage « ${p.nom} » supprimé.`);
                 this._fenetre.pop_subpage();
                 await this._recharger();

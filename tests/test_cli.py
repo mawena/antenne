@@ -6,8 +6,8 @@ import unittest
 from contextlib import redirect_stdout
 from unittest import mock
 
-from relais import cli, profils
-from relais.cli import ErreurCommande
+from antenne import cli, profils
+from antenne.cli import ErreurCommande
 
 
 class CliTest(unittest.TestCase):

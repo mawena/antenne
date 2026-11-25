@@ -1,6 +1,6 @@
-// Relais : bouton « Partage » du panneau rapide de GNOME.
+// Antenne : bouton « Partage » du panneau rapide de GNOME.
 // Allume ou éteint le partage, choisit le partage, montre le mot de passe et un QR code, liste les
-// appareils connectés (et les exclut), ouvre les réglages. L'état vient de /run/relais/etat.json,
+// appareils connectés (et les exclut), ouvre les réglages. L'état vient de /run/antenne/etat.json,
 // réécrit par le service à chaque changement.
 
 import Clutter from 'gi://Clutter';
@@ -15,37 +15,37 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 import {QuickMenuToggle, SystemIndicator} from 'resource:///org/gnome/shell/ui/quickSettings.js';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
-import {ICONE, appareils, nomBande, relais, relaisJson} from './commun.js';
+import {ICONE, appareils, nomBande, antenne, antenneJson} from './commun.js';
 
-const DOSSIER = '/run/relais';
+const DOSSIER = '/run/antenne';
 
 Gio._promisify(Gio.File.prototype, 'load_contents_async');
 
 const DialogueQR = GObject.registerClass(
 class DialogueQR extends ModalDialog.ModalDialog {
     _init(nom, motDePasse, png) {
-        super._init({styleClass: 'relais-qr'});
-        const boite = new St.BoxLayout({vertical: true, style_class: 'relais-qr-boite',
+        super._init({styleClass: 'antenne-qr'});
+        const boite = new St.BoxLayout({vertical: true, style_class: 'antenne-qr-boite',
             x_align: Clutter.ActorAlign.CENTER});
-        boite.add_child(new St.Label({text: nom, style_class: 'relais-qr-titre',
+        boite.add_child(new St.Label({text: nom, style_class: 'antenne-qr-titre',
             x_align: Clutter.ActorAlign.CENTER}));
-        const cadre = new St.Bin({style_class: 'relais-qr-image', x_align: Clutter.ActorAlign.CENTER});
+        const cadre = new St.Bin({style_class: 'antenne-qr-image', x_align: Clutter.ActorAlign.CENTER});
         cadre.set_child(new St.Icon({gicon: Gio.BytesIcon.new(png), icon_size: 300}));
         boite.add_child(cadre);
         boite.add_child(new St.Label({
             text: motDePasse ? `Mot de passe : ${motDePasse}` : 'Réseau ouvert, sans mot de passe',
-            style_class: 'relais-qr-mdp', x_align: Clutter.ActorAlign.CENTER,
+            style_class: 'antenne-qr-mdp', x_align: Clutter.ActorAlign.CENTER,
         }));
         boite.add_child(new St.Label({text: 'Visez ce code avec l’appareil photo du téléphone.',
-            style_class: 'relais-qr-aide', x_align: Clutter.ActorAlign.CENTER}));
+            style_class: 'antenne-qr-aide', x_align: Clutter.ActorAlign.CENTER}));
         this.contentLayout.add_child(boite);
         this.addButton({label: 'Fermer', action: () => this.close(), key: Clutter.KEY_Escape,
             default: true});
     }
 });
 
-const ToggleRelais = GObject.registerClass(
-class ToggleRelais extends QuickMenuToggle {
+const ToggleAntenne = GObject.registerClass(
+class ToggleAntenne extends QuickMenuToggle {
     _init(extension) {
         super._init({title: 'Partage', subtitle: '', iconName: ICONE, toggleMode: false});
         this._extension = extension;
@@ -82,7 +82,7 @@ class ToggleRelais extends QuickMenuToggle {
                     this._planifier();
             });
         } catch (e) {
-            logError(e, 'Relais : surveillance de /run/relais impossible');
+            logError(e, 'Antenne : surveillance de /run/antenne impossible');
         }
         this._rafraichir(true).catch(logError);
     }
@@ -111,7 +111,7 @@ class ToggleRelais extends QuickMenuToggle {
         const etat = await this._lireEtat();
         if (complet || !this._liste || (etat?.id ?? null) !== (this._etat?.id ?? null)) {
             try {
-                this._liste = await relaisJson(['liste']);
+                this._liste = await antenneJson(['liste']);
             } catch (e) {
                 this._liste = {partages: [], actif: null, dernier: null, erreur: e.message};
             }
@@ -135,13 +135,13 @@ class ToggleRelais extends QuickMenuToggle {
         if (!cle || this._secret?.cle === cle)
             return;
         try {
-            const p = await relaisJson(['afficher', this._etat.id, '--secrets'], {root: true});
+            const p = await antenneJson(['afficher', this._etat.id, '--secrets'], {root: true});
             if (!this._detruit && this._cleSecret() === cle) {
                 this._secret = {cle, mdp: p.mot_de_passe};
                 this._maj();
             }
         } catch (e) {
-            logError(e, 'Relais : lecture du mot de passe');
+            logError(e, 'Antenne : lecture du mot de passe');
         }
     }
 
@@ -189,7 +189,7 @@ class ToggleRelais extends QuickMenuToggle {
                     if (!mdp)
                         return;
                     St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, mdp);
-                    Main.notify('Relais', 'Mot de passe copié.');
+                    Main.notify('Antenne', 'Mot de passe copié.');
                 });
                 this._infos.addMenuItem(item);
             }
@@ -213,15 +213,15 @@ class ToggleRelais extends QuickMenuToggle {
         const textes = new St.BoxLayout({vertical: true, x_expand: true});
         textes.add_child(new St.Label({text: ap.nom || 'Appareil sans nom'}));
         textes.add_child(new St.Label({text: [ap.ip, ap.mac].filter(x => x).join(' · '),
-            style_class: 'relais-appareil-detail'}));
+            style_class: 'antenne-appareil-detail'}));
         item.add_child(textes);
         const bouton = new St.Button({
-            style_class: 'icon-button relais-exclure', can_focus: true,
+            style_class: 'icon-button antenne-exclure', can_focus: true,
             child: new St.Icon({icon_name: 'action-unavailable-symbolic', icon_size: 16}),
             accessible_name: 'Exclure cet appareil',
         });
         bouton.connect('clicked', () => this._executer(['exclure', ap.mac], null, () =>
-            Main.notify('Relais', `${ap.nom || ap.mac} est exclu jusqu’à l’arrêt du partage.`))
+            Main.notify('Antenne', `${ap.nom || ap.mac} est exclu jusqu’à l’arrêt du partage.`))
             .catch(logError));
         item.add_child(bouton);
         return item;
@@ -234,10 +234,10 @@ class ToggleRelais extends QuickMenuToggle {
         if (attente)
             this._maj();
         try {
-            await relais(args, {root: true});
+            await antenne(args, {root: true});
             apres?.();
         } catch (e) {
-            Main.notifyError('Relais', e.message);
+            Main.notifyError('Antenne', e.message);
         } finally {
             this._occupe = false;
             if (!this._detruit)
@@ -264,11 +264,11 @@ class ToggleRelais extends QuickMenuToggle {
         if (!etat)
             return;
         try {
-            const png = await relais(['qr', etat.id, '--png'], {root: true, binaire: true});
+            const png = await antenne(['qr', etat.id, '--png'], {root: true, binaire: true});
             await this._chargerSecret();
             new DialogueQR(etat.nom, etat.securite === 'ouvert' ? null : this._secret?.mdp, png).open();
         } catch (e) {
-            Main.notifyError('Relais', `QR code impossible : ${e.message}`);
+            Main.notifyError('Antenne', `QR code impossible : ${e.message}`);
         }
     }
 
@@ -290,7 +290,7 @@ class Indicateur extends SystemIndicator {
         this._icone = this._addIndicator();
         this._icone.icon_name = ICONE;
         this._icone.visible = false;
-        this._toggle = new ToggleRelais(extension);
+        this._toggle = new ToggleAntenne(extension);
         this._toggle.connect('notify::checked', () => {
             this._icone.visible = this._toggle.checked;
         });
@@ -304,7 +304,7 @@ class Indicateur extends SystemIndicator {
     }
 });
 
-export default class RelaisExtension extends Extension {
+export default class AntenneExtension extends Extension {
     enable() {
         this._indicateur = new Indicateur(this);
         Main.panel.statusArea.quickSettings.addExternalIndicator(this._indicateur);

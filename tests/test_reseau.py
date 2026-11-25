@@ -1,8 +1,8 @@
 import ipaddress
 import unittest
 
-from relais import reseau
-from relais.reseau import ErreurReseau
+from antenne import reseau
+from antenne.reseau import ErreurReseau
 
 
 class ReseauTest(unittest.TestCase):
@@ -36,16 +36,16 @@ class ReseauTest(unittest.TestCase):
         r = reseau.regles("10.77.0.1/24")
         self.assertEqual(r[0][:4], ["-t", "nat", "-I", "POSTROUTING"])
         self.assertIn("10.77.0.0/24", r[0])
-        self.assertTrue(all("relais" in regle for regle in r))
+        self.assertTrue(all("antenne" in regle for regle in r))
         sortie = ("-P FORWARD DROP\n"
-                  "-A FORWARD -i relais0 -m comment --comment relais -j ACCEPT\n"
+                  "-A FORWARD -i antenne0 -m comment --comment antenne -j ACCEPT\n"
                   "-A FORWARD -j DOCKER-USER\n"
-                  "-A FORWARD -i x -m comment --comment relais-autre -j ACCEPT\n"
-                  "-A INPUT -i relais0 -p udp -m udp --dport 67 -m comment --comment relais -j ACCEPT\n")
+                  "-A FORWARD -i x -m comment --comment antenne-autre -j ACCEPT\n"
+                  "-A INPUT -i antenne0 -p udp -m udp --dport 67 -m comment --comment antenne -j ACCEPT\n")
         self.assertEqual(reseau.regles_a_retirer(sortie, "filter"), [
-            ["-D", "FORWARD", "-i", "relais0", "-m", "comment", "--comment", "relais", "-j",
+            ["-D", "FORWARD", "-i", "antenne0", "-m", "comment", "--comment", "antenne", "-j",
              "ACCEPT"],
-            ["-D", "INPUT", "-i", "relais0", "-p", "udp", "-m", "udp", "--dport", "67", "-m",
-             "comment", "--comment", "relais", "-j", "ACCEPT"]])
-        nat = "-A POSTROUTING -s 10.77.0.0/24 ! -o relais0 -m comment --comment relais -j MASQUERADE\n"
+            ["-D", "INPUT", "-i", "antenne0", "-p", "udp", "-m", "udp", "--dport", "67", "-m",
+             "comment", "--comment", "antenne", "-j", "ACCEPT"]])
+        nat = "-A POSTROUTING -s 10.77.0.0/24 ! -o antenne0 -m comment --comment antenne -j MASQUERADE\n"
         self.assertEqual(reseau.regles_a_retirer(nat, "nat")[0][:3], ["-t", "nat", "-D"])

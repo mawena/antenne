@@ -1,4 +1,4 @@
-"""Lanceur d'un partage, lancé par le service ``relais@<id>`` : prépare la carte et le réseau,
+"""Lanceur d'un partage, lancé par le service ``antenne@<id>`` : prépare la carte et le réseau,
 lance et surveille hostapd et dnsmasq, tient ``etat.json`` à jour, nettoie tout à l'arrêt.
 
 Codes de sortie : 0 arrêt normal (ou automatique), 1 panne en marche (systemd relance),
@@ -22,7 +22,7 @@ from .materiel import ErreurMateriel
 from .profils import ErreurProfil
 from .reseau import ErreurReseau
 
-RUN = os.environ.get("RELAIS_RUN", "/run/relais")
+RUN = os.environ.get("ANTENNE_RUN", "/run/antenne")
 CONTROLE = os.path.join(RUN, "hostapd")
 ETAT = os.path.join(RUN, "etat.json")
 ERREUR = os.path.join(RUN, "erreur")
@@ -54,7 +54,7 @@ def notifier(message: str) -> None:
 
 
 def ecrire_atomique(chemin: str, contenu: str, mode: int = 0o644) -> None:
-    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(chemin), prefix=".relais-")
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(chemin), prefix=".antenne-")
     with os.fdopen(fd, "w", encoding="utf-8") as f:
         f.write(contenu)
     os.chmod(tmp, mode)

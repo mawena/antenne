@@ -20,8 +20,8 @@ import tempfile
 import unicodedata
 from dataclasses import asdict, dataclass, field
 
-ETC = os.environ.get("RELAIS_ETC", "/etc/relais")
-VAR = os.environ.get("RELAIS_VAR", "/var/lib/relais")
+ETC = os.environ.get("ANTENNE_ETC", "/etc/antenne")
+VAR = os.environ.get("ANTENNE_VAR", "/var/lib/antenne")
 
 SECURITES = ("wpa2", "wpa2-wpa3", "wpa3", "ouvert")
 BANDES = ("auto", "2.4", "5")
@@ -251,7 +251,7 @@ def lister() -> list[Partage]:
 
 def _ecrire(chemin: str, contenu: str, mode: int) -> None:
     dossier = os.path.dirname(chemin)
-    fd, tmp = tempfile.mkstemp(dir=dossier, prefix=".relais-")
+    fd, tmp = tempfile.mkstemp(dir=dossier, prefix=".antenne-")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(contenu)
@@ -274,7 +274,7 @@ def enregistrer(partage: Partage, mot_de_passe: str | None = None) -> None:
     os.chmod(_dossier_secrets(), 0o700)
     oui_non = {True: "oui", False: "non"}
     lignes = [
-        "# Partage Relais. Modifiable par « relais modifier » ou la fenêtre de réglages.",
+        "# Partage Antenne. Modifiable par « antenne modifier » ou la fenêtre de réglages.",
         "[partage]",
         f"nom = {partage.nom}",
         f"securite = {partage.securite}",

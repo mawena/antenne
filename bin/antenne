@@ -1,4 +1,4 @@
-#!/usr/bin/python3 -I
+#!/usr/bin/python3 -IB
 """Antenne : partage la connexion du PC par un point d'accès Wi-Fi, sans couper son Wi-Fi."""
 import os
 import sys

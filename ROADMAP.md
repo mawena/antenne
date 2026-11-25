@@ -29,8 +29,10 @@ Conception : [docs/conception.md](docs/conception.md).
 
 - [x] Paquet `.deb` (dépendances, polkit, systemd, extension, page de manuel), lintian propre
 - [x] README, CHANGELOG
-- [ ] Installation sur lp-work, reprise de MawenaLand, retrait de l'ancien service `mawenaland`
-- [ ] Essai réel : appareil connecté, internet, QR code, exclusion, arrêt automatique
+- [x] Installation sur lp-work, reprise de MawenaLand, retrait de l'ancien service `mawenaland`
+- [x] Essai réel : appareil connecté, internet, QR code, exclusion, règles du pare-feu sans doublon
+- [ ] Essai réel de l'arrêt automatique (à faire quand aucun appareil ne dépend du partage)
+- [ ] Essai du bouton « Réglages des partages… » dans la vraie session GNOME
 - [ ] Release 0.1.0 : tag, release GitHub, dépôt APT commun
 
 ## Plus tard

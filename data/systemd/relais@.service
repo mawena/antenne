@@ -1,0 +1,23 @@
+[Unit]
+Description=Relais : partage de connexion Wi-Fi « %i »
+Documentation=man:relais(1)
+After=network.target NetworkManager.service
+Wants=network.target
+StartLimitIntervalSec=120
+StartLimitBurst=3
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/bin/relais lancer %i
+# 2 : démarrage impossible (réglage ou carte) ; relancer ne servirait à rien.
+Restart=on-failure
+RestartSec=5
+RestartPreventExitStatus=2
+TimeoutStartSec=45
+TimeoutStopSec=20
+# Le lanceur arrête lui-même hostapd et dnsmasq, puis nettoie le réseau.
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target

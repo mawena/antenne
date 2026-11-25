@@ -1,0 +1,27 @@
+phy#0
+	Interface ap0
+		ifindex 82
+		wdev 0xd
+		addr 02:00:00:00:00:99
+		ssid PartageTest
+		type AP
+		channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+		txpower 22.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	163	0	0	0	0	32194		163
+	Unnamed/non-netdev interface
+		wdev 0x7
+		addr 02:00:00:00:00:16
+		type P2P-device
+	Interface wlp0s20f3
+		ifindex 2
+		wdev 0x1
+		addr 02:00:00:00:00:15
+		ssid RESEAU-PC
+		type managed
+		channel 36 (5180 MHz), width: 20 MHz, center1: 5180 MHz
+		txpower 22.00 dBm
+		multicast TXQ:
+			qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+			0	0	0	0	0	0	0	0		0

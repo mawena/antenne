@@ -1,0 +1,130 @@
+.TH RELAIS 1 "novembre 2026" "relais 0.1.0" "Commandes utilisateur"
+.SH NOM
+relais \- partager la connexion du PC par un point d'accès Wi\-Fi, sans couper son Wi\-Fi
+.SH SYNOPSIS
+.B relais
+.I commande
+.RI [ arguments ]
+.SH DESCRIPTION
+.B relais
+crée et allume des
+.I partages
+: des points d'accès Wi\-Fi qui partagent la connexion internet du PC (Wi\-Fi, câble, partage
+d'un téléphone). Le PC reste connecté à son propre réseau Wi\-Fi : le point d'accès est émis par
+.BR hostapd (8)
+sur une interface virtuelle
+.RB ( relais0 )
+de la même carte, les adresses sont distribuées par
+.BR dnsmasq (8)
+et le trafic sort par la connexion du PC (NAT).
+.PP
+Un seul partage est actif à la fois. Chaque partage tourne dans le service
+.BI relais@ partage .service
+qui nettoie tout (interface, règles du pare\-feu) à l'arrêt.
+.PP
+Les commandes qui modifient quelque chose ou montrent un mot de passe demandent root ; lancées
+par l'utilisateur de la session, elles passent d'elles\-mêmes par
+.BR pkexec (1),
+sans mot de passe.
+.SH COMMANDES
+.TP
+.BR liste " [" \-\-json "] [" \-\-secrets ]
+Liste les partages (actif, lancé au démarrage).
+.TP
+.BR afficher " [\fIpartage\fR] [" \-\-json "] [" \-\-secrets ]
+Réglages d'un partage.
+.TP
+.BI "creer " nom " " \fR[\fIcle\fB=\fIvaleur\fR...]\fR " \fR[" \-\-mot\-de\-passe\-stdin ]
+Crée un partage. Sans
+.BR \-\-mot\-de\-passe\-stdin ,
+le mot de passe est tiré au hasard et affiché.
+.TP
+.BI "modifier " "partage cle" = valeur " \fR..."
+Change des réglages ; un partage actif est relancé.
+.TP
+.BR "mot\-de\-passe " \fIpartage\fR " [" \-\-generer ]
+Change le mot de passe (saisie cachée, entrée standard, ou tiré au hasard).
+.TP
+.BR enregistrer " [\fIpartage\fR]"
+Enregistre un partage décrit en JSON sur l'entrée standard (utilisé par l'extension GNOME).
+.TP
+.BI "supprimer " partage
+Supprime un partage (et l'arrête s'il est actif).
+.TP
+.BR demarrer " [\fIpartage\fR]"
+Allume un partage (par défaut le dernier utilisé) et arrête l'autre s'il y en a un.
+.TP
+.BR arreter " [\fIpartage\fR]"
+Éteint le partage actif.
+.TP
+.BR etat " [" \-\-json "], " appareils " [" \-\-json ]
+État du partage actif ; appareils connectés (nom, adresse IP, adresse MAC).
+.TP
+.BI "exclure " mac
+Déconnecte un appareil et le refuse jusqu'à l'arrêt du partage.
+.TP
+.BI "demarrage " partage " oui\fR|\fBnon"
+Lance (ou non) ce partage au démarrage du PC ; un seul partage peut l'être.
+.TP
+.BR qr " [\fIpartage\fR] [" \-\-png ]
+QR code pour se connecter, dans le terminal ou en PNG sur la sortie standard.
+.TP
+.BR canaux " [" \-\-json "], " verifier
+Canaux sur lesquels la carte peut émettre ; vérification de l'installation.
+.SH RÉGLAGES
+.TP
+.B nom
+Nom du réseau (32 octets au plus).
+.TP
+.B securite
+.BR wpa2 " (par défaut), " wpa2\-wpa3 ", " wpa3 " ou " ouvert .
+.TP
+.BR masque ", " isolation
+.BR oui / non :
+réseau masqué ; appareils isolés les uns des autres.
+.TP
+.BR bande ", " canal
+.BR auto ", " 2.4 " ou " 5 ;
+canal précis ou
+.BR auto .
+En automatique, Relais prend le canal de la connexion Wi\-Fi du PC s'il a le droit d'y émettre,
+sinon le canal 1, 6 ou 11 le moins chargé.
+.TP
+.B max_appareils
+Nombre maximum d'appareils (0 : pas de limite).
+.TP
+.B adresse
+Adresse du PC sur le partage, avec son masque (par défaut 10.77.0.1/24).
+.TP
+.B dns
+Serveurs DNS donnés aux appareils, ou
+.B auto
+(1.1.1.1 puis ceux de la connexion du PC).
+.TP
+.B arret_auto
+Minutes sans appareil avant l'arrêt automatique (0 : jamais).
+.SH FICHIERS
+.TP
+.I /etc/relais/partages/*.conf
+Réglages des partages (sans secret).
+.TP
+.I /etc/relais/secrets/
+Mots de passe (root seulement).
+.TP
+.I /run/relais/etat.json
+État du partage actif et appareils connectés.
+.SH EXEMPLES
+.nf
+relais creer "MawenaLand" canal=auto
+relais mot\-de\-passe mawenaland
+relais demarrer mawenaland
+relais qr
+relais arreter
+.fi
+.SH VOIR AUSSI
+.BR hostapd (8),
+.BR dnsmasq (8),
+.BR iw (8),
+.BR journalctl (1)
+.SH AUTEUR
+mawena \- https://github.com/mawena/relais

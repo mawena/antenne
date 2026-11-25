@@ -1,0 +1,6 @@
+bin/relais usr/bin
+relais/*.py usr/share/relais/relais
+data/systemd/relais@.service usr/lib/systemd/system
+data/polkit/io.github.mawena.relais.policy usr/share/polkit-1/actions
+data/networkmanager/90-relais.conf usr/lib/NetworkManager/conf.d
+extension/relais@mawena.github.io/* usr/share/gnome-shell/extensions/relais@mawena.github.io

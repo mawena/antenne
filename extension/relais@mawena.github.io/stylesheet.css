@@ -1,0 +1,30 @@
+.relais-qr-boite {
+  spacing: 12px;
+  padding: 12px 24px;
+}
+
+.relais-qr-titre {
+  font-weight: bold;
+  font-size: 1.3em;
+}
+
+.relais-qr-image {
+  background-color: white;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.relais-qr-mdp {
+  font-size: 1.1em;
+  font-feature-settings: "tnum";
+}
+
+.relais-qr-aide,
+.relais-appareil-detail {
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.relais-exclure {
+  padding: 6px;
+}

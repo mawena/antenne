@@ -3,7 +3,11 @@ set -e
 
 if [ "$1" = "remove" ] && [ -d /run/systemd/system ]; then
     # Arrêter le partage en cours : le lanceur retire ses règles et son interface.
-    systemctl stop 'relais@*.service' >/dev/null 2>&1 || true
+    for conf in /etc/relais/partages/*.conf; do
+        [ -e "$conf" ] || continue
+        id=$(basename "$conf" .conf)
+        deb-systemd-invoke stop "relais@$id.service" >/dev/null 2>&1 || true
+    done
 fi
 
 #DEBHELPER#

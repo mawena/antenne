@@ -17,7 +17,7 @@ Depends: ${misc:Depends},
          iw,
          iptables,
          network-manager,
-         pkexec | policykit-1,
+         pkexec,
          systemd
 Recommends: qrencode,
             gnome-shell (>= 46)

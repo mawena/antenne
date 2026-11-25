@@ -1,8 +1,8 @@
 relais (0.1.0) unstable; urgency=medium
 
   * Première version : partages enregistrés (nom, mot de passe, sécurité,
-    bande et canal, masque, limite et isolation des appareils, adresses,
-    DNS, lancement au démarrage, arrêt automatique), point d'accès par
+    bande et canal, masque, limite et isolation des appareils, plage
+    DHCP, DNS, lancement au démarrage, arrêt automatique), point d'accès par
     hostapd en même temps que le Wi-Fi du PC, commande relais, service
     relais@, polkit, extension GNOME (panneau rapide et préférences).
 

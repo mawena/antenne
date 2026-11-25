@@ -1,0 +1,8 @@
+{
+  "uuid": "relais@mawena.github.io",
+  "name": "Relais",
+  "description": "Partage de connexion Wi-Fi sans couper le Wi-Fi du PC : bouton du panneau rapide (partage, mot de passe, QR code, appareils) et réglages des partages.",
+  "shell-version": ["46", "47", "48"],
+  "url": "https://github.com/mawena/relais",
+  "version-name": "0.1.0"
+}

@@ -119,11 +119,11 @@ sont « en réception seule » pour les cartes Intel : `antenne canaux` montre c
 
 ## Configuration requise
 
-- Ubuntu 24.04 (GNOME 46) ou équivalent, NetworkManager, systemd.
+- Ubuntu 24.04 (GNOME 46) ou 26.04 (GNOME 50), ou équivalent, NetworkManager, systemd.
 - Une carte Wi-Fi qui accepte **station et point d'accès en même temps** (`antenne canaux` le dit ;
   c'est le cas des Intel AX200/AX201/AX210/AX211). Les autres cartes ne sont pas encore prises en
   charge.
-- L'extension est écrite pour GNOME 46 (testée) ; elle se déclare compatible avec 47 et 48.
+- L'extension est testée sur GNOME 46 et 50 ; elle se déclare compatible de 46 à 50.
 
 ## Fonctionnement
 

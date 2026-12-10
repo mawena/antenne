@@ -35,6 +35,12 @@ Conception : [docs/conception.md](docs/conception.md).
 - [ ] Essai du bouton « Réglages des partages… » dans la vraie session GNOME
 - [x] Release 0.1.0 : tag, release GitHub, dépôt APT commun
 
+## Correctif 0.1.1 — Ubuntu 26.04
+
+- [x] Extension déclarée compatible avec GNOME 49 et 50 (sous GNOME 50.1, elle était « périmée » et le
+  bouton « Partage » avait disparu)
+- [x] Release 0.1.1 : tag, release GitHub, dépôt APT commun
+
 ## Plus tard
 
 - Repli pour les cartes sans mode simultané (prendre la carte quand le PC n'est pas en Wi-Fi)

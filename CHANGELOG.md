@@ -2,6 +2,12 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), versions [SemVer](https://semver.org/lang/fr/).
 
+## [0.1.1] - 2026-12-10
+
+### Corrigé
+- Extension GNOME : déclarée compatible avec GNOME 49 et 50. Sous Ubuntu 26.04 (GNOME 50), GNOME
+  la jugeait périmée et n'affichait plus le bouton « Partage » du panneau rapide.
+
 ## [0.1.0] - 2026-11-25
 
 ### Ajouté

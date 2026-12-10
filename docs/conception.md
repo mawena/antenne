@@ -72,7 +72,7 @@ fenêtre de préférences. Le reste (langage, structure) est mon choix.
   désactive le lancement au démarrage des autres.
 - **Polkit** : action `io.github.mawena.antenne.administrer`, `allow_active=yes`, pour
   `/usr/bin/antenne` ; `antenne lancer` refuse d'être appelé par pkexec.
-- **Extension** `antenne@mawena.github.io` (GNOME 46, modules ES) : `QuickMenuToggle` + préférences
+- **Extension** `antenne@mawena.github.io` (GNOME 46 à 50, modules ES) : `QuickMenuToggle` + préférences
   libadwaita (pages par partage). Les secrets passent par l'entrée standard, jamais par la ligne
   de commande.
 

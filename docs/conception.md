@@ -56,7 +56,11 @@ fenêtre de préférences. Le reste (langage, structure) est mon choix.
 - **Service** `antenne@<id>.service` (Type=notify) lance `antenne lancer <id>` :
   1. carte Wi-Fi détectée (phy capable de point d'accès + station simultanés) ;
   2. canal : celui de la station s'il permet d'émettre, sinon le canal 1/6/11 le moins chargé
-     (canaux « No IR », désactivés ou radar exclus) ; canal imposé vérifié ;
+     (canaux « No IR », désactivés ou radar exclus) ; canal imposé vérifié ; carte à un seul
+     canal dont la station est sur un canal inutilisable : `connexion.deplacer` attache le profil
+     NetworkManager (`connection modify --temporary … 802-11-wireless.bssid`) à un point d'accès
+     du même SSID sur un canal permis, mémo dans `/run/antenne/station.json`, défait par
+     `nettoyer()` une fois `antenne0` supprimée ;
   3. interface `antenne0` (`iw … type __ap`), adresse MAC locale dérivée, ignorée par
      NetworkManager (`/usr/lib/NetworkManager/conf.d/90-antenne.conf`) ;
   4. `hostapd` (contrôle dans `/run/antenne/hostapd`) puis `dnsmasq` en DHCP seul (`--port=0` : le

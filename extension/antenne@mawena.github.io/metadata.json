@@ -4,5 +4,5 @@
   "description": "Partage de connexion Wi-Fi sans couper le Wi-Fi du PC : bouton du panneau rapide (partage, mot de passe, QR code, appareils) et réglages des partages.",
   "shell-version": ["46", "47", "48", "49", "50"],
   "url": "https://github.com/mawena/antenne",
-  "version-name": "0.1.1"
+  "version-name": "0.2.0"
 }

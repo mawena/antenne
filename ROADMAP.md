@@ -43,5 +43,8 @@ Conception : [docs/conception.md](docs/conception.md).
 
 ## Plus tard
 
+- Connexion du PC sur un canal radar (5 GHz DFS, ex. ZAGO-TECH canal 136, 14/12) : la carte ne peut
+  pas émettre, et doit garder un seul canal. Message qui dit quoi faire, puis bascule automatique
+  vers un point d'accès du même réseau sur un canal permis (2,4 GHz), et retour à l'arrêt du partage
 - Repli pour les cartes sans mode simultané (prendre la carte quand le PC n'est pas en Wi-Fi)
 - Liste de blocage permanente, IPv6

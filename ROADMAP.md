@@ -41,10 +41,16 @@ Conception : [docs/conception.md](docs/conception.md).
   bouton « Partage » avait disparu)
 - [x] Release 0.1.1 : tag, release GitHub, dépôt APT commun
 
+## 0.2.0 — Connexion du PC sur un canal radar
+
+- [x] Carte à un seul canal, connexion sur un canal interdit en émission (ZAGO-TECH canal 136,
+  14/12) ou hors de la bande du partage : passage sur un point d'accès du même réseau sur un
+  canal permis le temps du partage (profil NetworkManager changé en mémoire seulement)
+- [x] Retour au point d'accès d'origine à l'arrêt (y compris après un plantage)
+- [x] Message qui dit quoi faire quand aucun point d'accès ne convient
+- [x] Essai réel sur lp-work : 5680 → 2462 MHz au démarrage, retour à 5680 MHz à l'arrêt
+
 ## Plus tard
 
-- Connexion du PC sur un canal radar (5 GHz DFS, ex. ZAGO-TECH canal 136, 14/12) : la carte ne peut
-  pas émettre, et doit garder un seul canal. Message qui dit quoi faire, puis bascule automatique
-  vers un point d'accès du même réseau sur un canal permis (2,4 GHz), et retour à l'arrêt du partage
 - Repli pour les cartes sans mode simultané (prendre la carte quand le PC n'est pas en Wi-Fi)
 - Liste de blocage permanente, IPv6

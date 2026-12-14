@@ -117,6 +117,12 @@ Les commandes qui demandent root passent d'elles-mêmes par `pkexec`. Tous les d
 (meilleur débit), sinon le canal 1, 6 ou 11 le moins chargé en 2,4 GHz. Beaucoup de canaux 5 GHz
 sont « en réception seule » pour les cartes Intel : `antenne canaux` montre ceux qui sont permis.
 
+**Connexion sur un canal radar** : une carte qui n'a qu'un canal (Intel AX211…) doit émettre sur le
+canal de la connexion du PC. Si ce canal est interdit en émission, ou hors de la bande ou du canal
+du partage, Antenne passe la connexion sur un point d'accès du même réseau où la carte peut émettre
+(souvent le 2,4 GHz de la même borne) le temps du partage, puis la rend à l'arrêt. Le Wi-Fi du PC
+se coupe quelques secondes à chaque passage.
+
 ## Configuration requise
 
 - Ubuntu 24.04 (GNOME 46) ou 26.04 (GNOME 50), ou équivalent, NetworkManager, systemd.

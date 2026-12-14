@@ -14,8 +14,9 @@ ExecStart=/usr/bin/antenne lancer %i
 Restart=on-failure
 RestartSec=5
 RestartPreventExitStatus=2
-TimeoutStartSec=45
-TimeoutStopSec=20
+# Jusqu’à 30 s de plus si la connexion du PC doit changer de point d’accès (canal radar).
+TimeoutStartSec=90
+TimeoutStopSec=40
 # Le lanceur arrête lui-même hostapd et dnsmasq, puis nettoie le réseau.
 KillMode=mixed
 

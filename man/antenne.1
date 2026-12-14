@@ -89,6 +89,9 @@ canal précis ou
 .BR auto .
 En automatique, Antenne prend le canal de la connexion Wi\-Fi du PC s'il a le droit d'y émettre,
 sinon le canal 1, 6 ou 11 le moins chargé.
+Si la carte n'a qu'un canal et que celui de la connexion est interdit en émission (radar),
+Antenne passe la connexion sur un point d'accès du même réseau sur un canal permis le temps
+du partage, et la rend à l'arrêt.
 .TP
 .B max_appareils
 Nombre maximum d'appareils (0 : pas de limite).

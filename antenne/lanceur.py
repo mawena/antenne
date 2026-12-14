@@ -17,7 +17,7 @@ import tempfile
 import threading
 import time
 
-from . import appareils, hostapd, materiel, profils, reseau
+from . import appareils, connexion, hostapd, materiel, profils, reseau
 from .materiel import ErreurMateriel
 from .profils import ErreurProfil
 from .reseau import ErreurReseau
@@ -86,6 +86,8 @@ def nettoyer() -> None:
     """Retire tout ce qu'un partage laisse derrière lui (règles, interface, état)."""
     reseau.retirer_regles()
     reseau.supprimer_interface()
+    if connexion.revenir():  # après l'arrêt du point d'accès : la carte peut changer de canal
+        journal("Connexion du PC rendue à son réglage d'avant le partage.")
     for chemin in (ETAT, CONF_HOSTAPD):
         try:
             os.unlink(chemin)
@@ -181,6 +183,16 @@ class Lanceur:
         nettoyer()  # restes d'un plantage
 
         carte = materiel.detecter(ignorer=reseau.INTERFACE)
+        deplacement = None
+        if connexion.a_deplacer(carte, partage.bande, partage.canal):
+            avant = carte.station.frequence
+            point = connexion.deplacer(carte, partage.bande, partage.canal)
+            if point is not None:
+                journal(f"Connexion du PC sur {avant} MHz, où ce partage ne peut pas émettre : "
+                        f"passage sur le point d'accès {point.bssid} du même réseau "
+                        f"({point.frequence} MHz) le temps du partage.")
+                deplacement = {"de": avant, "vers": point.frequence}
+                carte = materiel.detecter(ignorer=reseau.INTERFACE)
         canal = materiel.choisir_canal(carte, partage.bande, partage.canal, materiel.occupation())
         reseau.verifier_conflit(partage.adresse)
         dns = partage.dns or reseau.dns_automatiques(reseau.dns_de_la_connexion())
@@ -240,7 +252,7 @@ class Lanceur:
             "masque": partage.masque, "bande": canal.bande, "canal": canal.numero,
             "frequence": canal.frequence, "interface": reseau.INTERFACE, "adresse": ip,
             "dns": dns, "connexion": station.ssid or station.nom, "debut": int(time.time()),
-            "arret_auto": partage.arret_auto, "appareils": [],
+            "arret_auto": partage.arret_auto, "appareils": [], "deplacement": deplacement,
         }
         ecrire_atomique(ETAT, json.dumps(self.etat, ensure_ascii=False, indent=1) + "\n")
         notifier(f"READY=1\nSTATUS=« {partage.nom} » sur le canal {canal.numero}, 0 appareil")

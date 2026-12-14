@@ -321,6 +321,10 @@ def cmd_etat(a) -> int:
     bande = "2,4 GHz" if etat["bande"] == "2.4" else "5 GHz"
     print(f"« {etat['nom']} » actif : canal {etat['canal']} ({bande}), adresse {etat['adresse']}, "
           f"partage la connexion {etat['connexion']}, {n} appareil{'s' if n > 1 else ''}.")
+    if etat.get("deplacement"):
+        d = etat["deplacement"]
+        print(f"Le PC est passé de {d['de']} à {d['vers']} MHz sur son réseau le temps du partage "
+              "(la carte ne pouvait pas émettre sur son canal) ; il y revient à l'arrêt.")
     return 0
 
 

@@ -225,6 +225,23 @@ def canaux_permis(carte: Carte, bande: str = "auto") -> list[Canal]:
     return permis
 
 
+def _connexion_bloquante(carte: Carte, nom_bande: str) -> str:
+    """Message quand la carte (un seul canal) ne peut pas émettre sur le canal de sa connexion
+    et qu'Antenne n'a pas trouvé de point d'accès du même réseau sur un canal permis."""
+    st = carte.station
+    c = next((c for c in carte.canaux if c.frequence == st.frequence), None)
+    ou = f"canal {c.numero}" if c else f"{st.frequence} MHz"
+    reseau = f"« {st.ssid} »" if st.ssid else "ce réseau"
+    if c and c.emission and c.bande in ("2.4", "5"):
+        bande_pc = {"2.4": "2,4 GHz", "5": "5 GHz"}[c.bande]
+        return (f"la connexion Wi-Fi du PC est en {bande_pc} ({ou}) alors que ce partage doit "
+                f"émettre en {nom_bande}, et aucun point d'accès de {reseau} n'y est : "
+                "choisissez la bande automatique")
+    return (f"la connexion Wi-Fi du PC est sur le {ou}, où la carte n'a pas le droit d'émettre "
+            f"(canal radar ou réception seule), et aucun autre point d'accès de {reseau} n'est "
+            "sur un canal permis : connectez le PC à ce réseau en 2,4 GHz, ou à un autre réseau")
+
+
 def choisir_canal(carte: Carte, bande: str = "auto", canal: int = 0,
                   occupes: dict[int, int] | None = None) -> Canal:
     """Canal du point d'accès.
@@ -257,8 +274,7 @@ def choisir_canal(carte: Carte, bande: str = "auto", canal: int = 0,
         if meme is not None:
             return meme
         if un_seul:
-            raise ErreurMateriel("la carte doit émettre sur le canal de sa connexion Wi-Fi, qui "
-                                 "est interdit en émission : impossible de partager")
+            raise ErreurMateriel(_connexion_bloquante(carte, nom_bande))
 
     def moins_charge(candidats: list[Canal]) -> Canal | None:
         return min(candidats, key=lambda c: (occupes.get(c.frequence, 0), c.frequence != 2437,
